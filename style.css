@@ -1,0 +1,132 @@
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0b0b15;
+color:white;
+overflow:hidden;
+}
+
+/* START SCREEN */
+#startScreen{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle,#111,#000);
+}
+
+#startBtn{
+padding:20px 40px;
+font-size:22px;
+border:none;
+border-radius:50px;
+background:#ff2e88;
+color:white;
+cursor:pointer;
+animation:pulse 2s infinite;
+}
+
+#startBtn:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px pink;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+/* PETALS */
+.petal{
+position:absolute;
+width:15px;
+height:15px;
+background:pink;
+border-radius:50%;
+animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(100vh);}
+}
+
+/* HEART */
+.hidden{display:none;}
+
+#heartSection{
+text-align:center;
+margin-top:100px;
+}
+
+.heart{
+width:120px;
+height:120px;
+background:red;
+margin:auto;
+transform:rotate(-45deg);
+animation:beat 1s infinite;
+}
+
+.heart:before,
+.heart:after{
+content:"";
+width:120px;
+height:120px;
+background:red;
+border-radius:50%;
+position:absolute;
+}
+
+.heart:before{top:-60px;}
+.heart:after{left:60px;}
+
+@keyframes beat{
+0%{transform:rotate(-45deg) scale(1);}
+50%{transform:rotate(-45deg) scale(1.1);}
+100%{transform:rotate(-45deg) scale(1);}
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4da6;
+color:white;
+cursor:pointer;
+}
+
+/* ENVELOPE */
+.envelope{
+width:80%;
+max-width:600px;
+margin:auto;
+margin-top:40px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(20px);
+border-radius:20px;
+padding:20px;
+animation:open 2s ease;
+}
+
+@keyframes open{
+from{transform:translateY(200px);opacity:0;}
+to{transform:translateY(0);opacity:1;}
+}
+
+.scroll{
+height:400px;
+overflow-y:auto;
+padding:15px;
+}
+
+/* SCROLLBAR */
+.scroll::-webkit-scrollbar{
+width:6px;
+}
+.scroll::-webkit-scrollbar-thumb{
+background:pink;
+border-radius:10px;
+}
